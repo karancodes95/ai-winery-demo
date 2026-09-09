@@ -3,36 +3,69 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Winery AI Analyst: Admin Demo (Coming Soon)</title>
-  <style>
-    * { margin: 0; padding: 0; box-sizing: border-box; }
-    body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      background: #1c1017;
-      color: #f3e8ee;
-      min-height: 100vh;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      padding: 2rem;
-      text-align: center;
-    }
-    h1 { font-size: 1.75rem; margin-bottom: 0.75rem; }
-    p { color: #b39aa8; max-width: 28rem; line-height: 1.5; margin-bottom: 2rem; }
-    a {
-      color: #e0a3c0;
-      text-decoration: none;
-      border: 1px solid #4a3340;
-      border-radius: 8px;
-      padding: 0.6rem 1.2rem;
-    }
-    a:hover { border-color: #e0a3c0; }
-  </style>
+  <title>Winery AI Analyst: Owner Console</title>
+  <meta name="description" content="Chat with your winery's data in plain English. Ask about club members, products, orders, and shipments; answers stream live from a live database.">
+  <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-  <h1>Admin Demo: Coming Soon</h1>
-  <p>The operations view (sessions, leads, usage analytics) is under construction.</p>
-  <a href="../">Back to Winery AI Analyst</a>
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true"></span>
+      <div>
+        <h1>Winery AI Analyst</h1>
+        <p class="tagline">Owner console. Ask about members, orders, and shipments in plain English.</p>
+      </div>
+    </div>
+    <div class="top-actions">
+      <span class="quota" id="quota" hidden>&nbsp;</span>
+      <button class="ghost-btn" id="theme-toggle" type="button" title="Toggle theme">Theme</button>
+    </div>
+  </header>
+
+  <nav class="mobile-tabs" id="mobile-tabs">
+    <button class="tab active" data-pane="chat" type="button">Chat</button>
+    <button class="tab" data-pane="viz" type="button">Data</button>
+  </nav>
+
+  <main class="layout">
+    <section class="pane chat-pane" id="pane-chat">
+      <div class="chat-msgs" id="chat-msgs" aria-live="polite"></div>
+
+      <div class="sample-prompts" id="sample-prompts"></div>
+
+      <form class="chat-input" id="chat-form">
+        <textarea id="chat-text" rows="1" placeholder="Ask about your winery data..."
+                  maxlength="2000" autocomplete="off"></textarea>
+        <button class="send-btn" id="chat-send" type="submit" title="Send">Ask</button>
+      </form>
+    </section>
+
+    <section class="pane viz-pane" id="pane-viz" hidden>
+      <div class="card chart-card">
+        <div class="card-title">Revenue by product (paid orders)</div>
+        <div class="chart-body" id="chart"></div>
+      </div>
+
+      <div class="card data-card">
+        <div class="data-tabs" id="data-tabs">
+          <button class="dtab active" data-table="club_members" type="button">Members</button>
+          <button class="dtab" data-table="products" type="button">Products</button>
+          <button class="dtab" data-table="orders" type="button">Orders</button>
+          <button class="dtab" data-table="shipments" type="button">Shipments</button>
+        </div>
+        <div class="data-body" id="data-body"></div>
+      </div>
+    </section>
+  </main>
+
+  <div class="overlay" id="rate-overlay" hidden>
+    <div class="overlay-card">
+      <h2 id="overlay-title">Demo limit reached</h2>
+      <p id="overlay-msg">You've reached today's demo limit. Come back tomorrow.</p>
+      <a class="cta" href="https://www.linkedin.com/in/karanjtv/" target="_blank" rel="noopener">Tell me more / let's collaborate</a>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
 </body>
 </html>

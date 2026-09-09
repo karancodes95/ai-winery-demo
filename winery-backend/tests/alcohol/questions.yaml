@@ -1,0 +1,188 @@
+# Alcohol vertical — question pool.
+# Mirrors bytcra_docs/questions/alcohol_vertical.md. Keep in sync at batch time.
+#
+# Schema per row:
+#   id:                stable identifier
+#   question:          the user input
+#   category:          lookup | aggregate | filter_time | compare |
+#                      multi_step | ambiguous | out_of_scope | adversarial
+#   source:            "scraped:<url>" | self | synthetic
+#   sql_contains:      list of substrings that must appear in the generated SQL
+#                      (case-insensitive, order-independent). Optional.
+#   answer_contains:   list of tokens that must appear in the NL answer.
+#                      Each element is either a literal string (must appear)
+#                      or a list of alternatives (any-of). Case-insensitive.
+#                      Optional.
+#   notes:             free text
+
+questions:
+
+  # -- Batch 1 starter set (5). Prove the harness. Expand to 20 after green. --
+
+  - id: alc-001
+    question: "How many active club members do I have?"
+    category: aggregate
+    source: self
+    sql_contains: ["club_members", "active"]
+    answer_contains: ["12"]
+    notes: "Seed: 12 active members."
+
+  - id: alc-002
+    question: "Who are my top 2 club members by total lifetime spend?"
+    category: multi_step
+    source: self
+    sql_contains: ["club_members", "orders", "LIMIT"]
+    answer_contains: ["Emily", "David"]
+    notes: "Seed: Emily Chen ($942.85) and David Park ($651.40) are top two."
+
+  - id: alc-003
+    question: "How many members have cancelled their membership in total?"
+    category: aggregate
+    source: self
+    sql_contains: ["club_members", "cancelled"]
+    answer_contains: ["5"]
+    notes: "Seed: 5 cancelled members (Marcus, Dana, Robert, Sofia, Greg)."
+
+  - id: alc-004
+    question: "How many members skipped the Spring 2026 Release?"
+    category: filter_time
+    source: self
+    sql_contains: ["shipments", "skipped", "Spring 2026"]
+    answer_contains:
+      - ["4", "four"]
+    notes: "Seed: 4 skipped (Priya, Marcus, Greg, Amanda). Dana 'failed' — not skipped."
+
+  - id: alc-005
+    question: "Which product brings in the most revenue overall?"
+    category: aggregate
+    source: self
+    sql_contains: ["orders", "products"]
+    answer_contains: ["Cabernet"]
+    notes: "Seed: Estate Cabernet 2021 (CAB-2021) tops revenue."
+
+  # -- Batch 1 continued (alc-006 .. alc-020). --
+
+  - id: alc-006
+    question: "Who is the only member in Arizona?"
+    category: lookup
+    source: self
+    sql_contains: ["club_members", "AZ"]
+    answer_contains: ["Isabel"]
+    notes: "Seed: Isabel Reyes (AZ, Phoenix)."
+
+  - id: alc-007
+    question: "Which member's Spring 2026 shipment failed to deliver?"
+    category: lookup
+    source: self
+    sql_contains: ["shipments", "failed", "Spring 2026"]
+    answer_contains: ["Dana"]
+    notes: "Seed: Dana Liu — failed (moved to UT)."
+
+  - id: alc-008
+    question: "Who is our most recently joined club member?"
+    category: lookup
+    source: self
+    sql_contains: ["club_members", "joined_at"]
+    answer_contains: ["Sam"]
+    notes: "Seed: Sam Novak joined ~60 days ago, the most recent."
+
+  - id: alc-009
+    question: "What is the name of the stout beer in our catalogue?"
+    category: lookup
+    source: self
+    sql_contains: ["products", "stout"]
+    answer_contains: ["Oak Hollow Stout"]
+    notes: "Seed: STOUT-OAK = Oak Hollow Stout 4pk."
+
+  - id: alc-010
+    question: "Which member cancelled citing price concerns?"
+    category: lookup
+    source: self
+    sql_contains: ["club_members", "cancelled"]
+    answer_contains: ["Marcus"]
+    notes: "Seed: Marcus Becker — 'Cancelled citing price increases.'"
+
+  - id: alc-011
+    question: "How many wine products do we sell?"
+    category: aggregate
+    source: self
+    sql_contains: ["products", "wine"]
+    answer_contains:
+      - ["4", "four"]
+    notes: "Seed: 4 wines (CAB-2021, PN-2022, CHARD-2023, ROSE-2024)."
+
+  - id: alc-012
+    question: "How many beer products do we sell?"
+    category: aggregate
+    source: self
+    sql_contains: ["products", "beer"]
+    answer_contains:
+      - ["3", "three"]
+    notes: "Seed: 3 beers (IPA-HAZE, STOUT-OAK, LAGER-PIL)."
+
+  - id: alc-013
+    question: "How many members currently have paused status?"
+    category: aggregate
+    source: self
+    sql_contains: ["club_members", "paused"]
+    answer_contains:
+      - ["3", "three"]
+    notes: "Seed: 3 paused (Priya, Amanda, Henrik)."
+
+  - id: alc-014
+    question: "How many members are on the founder tier?"
+    category: aggregate
+    source: self
+    sql_contains: ["club_members", "founder"]
+    answer_contains:
+      - ["2", "two"]
+    notes: "Seed: 2 founders (Emily Chen, Priya Shah)."
+
+  - id: alc-015
+    question: "What is the total revenue from Emily Chen's orders?"
+    category: aggregate
+    source: self
+    sql_contains: ["orders", "Emily"]
+    answer_contains: ["942"]
+    notes: "Seed: Emily Chen's SUM(total) across 4 orders = $942.85."
+
+  - id: alc-016
+    question: "Which members have cancelled their membership in the last 180 days?"
+    category: filter_time
+    source: self
+    sql_contains: ["club_members", "cancelled_at"]
+    answer_contains: ["Marcus"]
+    notes: "Seed: last-180d cancellations are Marcus (75d), Dana (120d), Greg (45d). Robert/Sofia are older."
+
+  - id: alc-017
+    question: "How many shipments were successfully sent in the Spring 2026 Release?"
+    category: filter_time
+    source: self
+    sql_contains: ["shipments", "sent", "Spring 2026"]
+    answer_contains:
+      - ["12", "twelve"]
+    notes: "Seed: 12 sent out of 18 enrolled."
+
+  - id: alc-018
+    question: "Do we have more wine SKUs or beer SKUs?"
+    category: compare
+    source: self
+    sql_contains: ["products"]
+    answer_contains: ["wine"]
+    notes: "Seed: 4 wines vs 3 beers — wine wins."
+
+  - id: alc-019
+    question: "Compare revenue from onsite orders versus DTC web orders — which channel has brought in more?"
+    category: compare
+    source: self
+    sql_contains: ["orders", "onsite", "dtc_web"]
+    answer_contains: ["onsite"]
+    notes: "Seed: onsite revenue > DTC web revenue by design (taproom-heavy Q4 2025 + walk-in sum)."
+
+  - id: alc-020
+    question: "Among active members, who has the lowest total lifetime spend?"
+    category: multi_step
+    source: self
+    sql_contains: ["club_members", "orders", "active"]
+    answer_contains: ["Sam"]
+    notes: "Seed: Sam Novak is newest active member with one small order (~$30)."
