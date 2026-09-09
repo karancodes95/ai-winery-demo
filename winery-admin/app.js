@@ -11,8 +11,10 @@ const params = new URLSearchParams(location.search);
 // cannot redirect the session + API key to an attacker-controlled host.
 const _apiParam = params.get("api");
 const _localApi = _apiParam && /^https?:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/.test(_apiParam) ? _apiParam : null;
-const BASE_URL = _localApi || window.WINERY_BASE_URL || "http://localhost:8000";
-const API_KEY = params.get("key") || window.WINERY_API_KEY || "dev-only-static-key-change-me";
+const BASE_URL = _localApi || window.WINERY_BASE_URL || "https://demo-api.bytcra.com";
+// Public low-value demo gate (independently revocable multi-key). For local dev
+// override both: ?api=http://localhost:8000&key=<your-local-key>
+const API_KEY = params.get("key") || window.WINERY_API_KEY || "f7d4d4f537c2d9e808510931891fbd6cb657db7768f635d1475bfa06b1333a8d";
 const VERTICAL = "alcohol";
 // -------------------------------------------------------------------------
 
