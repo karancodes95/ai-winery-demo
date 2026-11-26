@@ -174,7 +174,7 @@ body {
 .drow.open .drow-detail { display: grid; grid-template-columns: auto 1fr; gap: 0.2rem 0.8rem; }
 .drow-detail dt { color: var(--ink-soft); }
 .drow-detail dd { color: var(--ink); }
-.badge { font-size: 0.68rem; padding: 0.1rem 0.5rem; border-radius: 999px; color: #fff; white-space: nowrap; }
+.badge { display: inline-block; vertical-align: middle; line-height: 16px; font-size: 0.68rem; padding: 1.5px 0.5rem; border-radius: 999px; color: #fff; white-space: nowrap; }
 
 /* Overlay */
 .overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.55); display: flex; align-items: center; justify-content: center; padding: 1.5rem; z-index: 10; }

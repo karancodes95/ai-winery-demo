@@ -212,9 +212,9 @@ const itemsList = (arr) => (Array.isArray(arr) ? arr.map((i) => `${i.qty}× ${i.
 
 const BADGE = {
   active: "#3f7d3f", paid: "#3f7d3f", sent: "#3f7d3f", scheduled: "#6B4226",
-  paused: "#9C7A1F", refunded: "#9C7A1F", skipped: "#9C7A1F",
+  paused: "#8C6E1C", refunded: "#8C6E1C", skipped: "#8C6E1C",
   cancelled: "#7c2d2d", failed: "#7c2d2d",
-  founder: "#9C7A1F", reserve: "#6B1F35", standard: "#6B4226",
+  founder: "#8C6E1C", reserve: "#6B1F35", standard: "#6B4226",
 };
 const badgeHtml = (v) => `<span class="badge" style="background:${BADGE[v] || "#6B4226"}">${escapeHtml(v)}</span>`;
 const badge = (v) => (v ? { h: badgeHtml(v) } : "");
